@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow - Advanced To-Do App</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div>
+            <h1>Task<span>Flow</span></h1>
+            <p>Organize your day. Accomplish your goals.</p>
+        </div>
+
+        <button id="themeBtn" class="theme-btn">
+            🌙
+        </button>
+
+    </header>
+
+
+    <!-- DASHBOARD -->
+    <section class="dashboard">
+
+        <div class="welcome">
+            <h2>My Tasks</h2>
+            <p id="today"></p>
+        </div>
+
+        <div class="progress-box">
+
+            <div class="progress-info">
+                <span>Daily Progress</span>
+                <strong id="progressText">0%</strong>
+            </div>
+
+            <div class="progress-track">
+                <div
+                    id="progressBar"
+                    class="progress-bar">
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>📋</span>
+            <div>
+                <small>Total</small>
+                <strong id="totalTasks">0</strong>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <span>⏳</span>
+            <div>
+                <small>Active</small>
+                <strong id="activeTasks">0</strong>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <span>✅</span>
+            <div>
+                <small>Completed</small>
+                <strong id="completedTasks">0</strong>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <span>⚠️</span>
+            <div>
+                <small>Overdue</small>
+                <strong id="overdueTasks">0</strong>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ADD TASK -->
+    <section class="task-form">
+
+        <div class="input-row">
+
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="What needs to be done?"
+                maxlength="100">
+
+            <button id="addBtn" class="add-btn">
+                + Add Task
+            </button>
+
+        </div>
+
+
+        <div class="advanced-inputs">
+
+            <div class="field">
+
+                <label>📅 Due Date</label>
+
+                <input
+                    type="date"
+                    id="dateInput">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>⏰ Time</label>
+
+                <input
+                    type="time"
+                    id="timeInput">
+
+            </div>
+
+
+            <div class="field">
+
+                <label>🔥 Priority</label>
+
+                <select id="priorityInput">
+
+                    <option value="low">
+                        Low
+                    </option>
+
+                    <option value="medium" selected>
+                        Medium
+                    </option>
+
+                    <option value="high">
+                        High
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>🏷️ Category</label>
+
+                <select id="categoryInput">
+
+                    <option value="Personal">
+                        Personal
+                    </option>
+
+                    <option value="Work">
+                        Work
+                    </option>
+
+                    <option value="Study">
+                        Study
+                    </option>
+
+                    <option value="Shopping">
+                        Shopping
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TOOLBAR -->
+    <section class="toolbar">
+
+        <div class="filters">
+
+            <button
+                class="filter active"
+                data-filter="all">
+                All
+            </button>
+
+            <button
+                class="filter"
+                data-filter="active">
+                Active
+            </button>
+
+            <button
+                class="filter"
+                data-filter="completed">
+                Completed
+            </button>
+
+        </div>
+
+
+        <div class="search-box">
+
+            🔍
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search tasks...">
+
+        </div>
+
+
+        <button
+            id="clearCompleted"
+            class="clear-btn">
+            Clear Completed
+        </button>
+
+    </section>
+
+
+    <!-- TASK LIST -->
+    <main id="taskList" class="task-list">
+
+        <div class="empty-state">
+
+            <div>📝</div>
+
+            <h3>No tasks yet</h3>
+
+            <p>
+                Add your first task to get started.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <span>
+            Drag tasks to reorder
+        </span>
+
+        <span>
+            •
+        </span>
+
+        <span>
+            Data saved automatically
+        </span>
+
+    </footer>
+
+</div>
+
+
+<!-- EDIT MODAL -->
+<div id="modal" class="modal">
+
+    <div class="modal-card">
+
+        <div class="modal-header">
+
+            <h2>Edit Task</h2>
+
+            <button id="closeModal">
+                ×
+            </button>
+
+        </div>
+
+
+        <input
+            id="editTaskInput"
+            type="text"
+            placeholder="Task title">
+
+
+        <div class="modal-fields">
+
+            <input
+                type="date"
+                id="editDate">
+
+            <input
+                type="time"
+                id="editTime">
+
+            <select id="editPriority">
+
+                <option value="low">
+                    Low
+                </option>
+
+                <option value="medium">
+                    Medium
+                </option>
+
+                <option value="high">
+                    High
+                </option>
+
+            </select>
+
+            <select id="editCategory">
+
+                <option value="Personal">
+                    Personal
+                </option>
+
+                <option value="Work">
+                    Work
+                </option>
+
+                <option value="Study">
+                    Study
+                </option>
+
+                <option value="Shopping">
+                    Shopping
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="modal-actions">
+
+            <button
+                id="cancelEdit"
+                class="cancel-btn">
+                Cancel
+            </button>
+
+            <button
+                id="saveEdit"
+                class="add-btn">
+                Save Changes
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
